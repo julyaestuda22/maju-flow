@@ -1,0 +1,250 @@
+w
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maju Flow | Solicitações</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body>
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <h1>MAJU<span>FLOW</span></h1>
+
+            <nav>
+                <a href="{{ url_for('dashboard.dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('dashboard.solicitacoes') }}" class="active">Solicitações</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span>Maju Systems</span>
+                <small>Gestão inteligente</small>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2>Solicitações</h2>
+                    <p>Gerencie e acompanhe suas demandas.</p>
+                </div>
+
+                <span class="online">● Sistema online</span>
+            </header>
+
+            <section class="requests-section">
+                <h2>Todas as solicitações</h2>
+                <p>Acompanhe os registros cadastrados no Maju Flow.</p>
+
+	<div class="request-form-card">
+    	<h2>Nova solicitação</h2>
+    	<p>Preencha os dados para registrar uma nova demanda.</p>
+
+    	<form id="requestForm">
+
+        <label for="title">Título *</label>
+        <input type="text" id="title" required
+               placeholder="Ex.: Solicitação de suporte">
+
+        <label for="description">Descrição</label>
+        <textarea id="description"
+                  placeholder="Descreva a solicitação"></textarea>
+
+        <label for="requester">Solicitante *</label>
+        <input type="text" id="requester" required
+               placeholder="Nome do solicitante">
+
+        <label for="priority">Prioridade</label>
+        <select id="priority">
+            <option value="Baixa">Baixa</option>
+            <option value="Média" selected>Média</option>
+            <option value="Alta">Alta</option>
+        </select>
+
+        <button type="submit">Cadastrar solicitação</button>
+
+        <p id="formMessage"></p>
+    	</form>
+	</div>
+
+                <div class="requests-list">
+<div class="filters">
+
+    <input type="text" id="filterSearch"
+           placeholder="Buscar solicitação...">
+
+    <select id="filterStatus">
+        <option value="">Todos os status</option>
+        <option value="Aberta">Aberta</option>
+        <option value="Em andamento">Em andamento</option>
+        <option value="Concluída">Concluída</option>
+        <option value="Cancelada">Cancelada</option>
+    </select>
+
+    <select id="filterPriority">
+        <option value="">Todas as prioridades</option>
+        <option value="Baixa">Baixa</option>
+        <option value="Média">Média</option>
+        <option value="Alta">Alta</option>
+    </select>
+
+	</div>
+
+                    {% if requests %}
+                        {% for item in requests %}
+
+	<article class="request-item request-card">	
+	<h3>{{ item["title"] }}</h3>
+		 <p>{{ item["description"] }}</p>
+
+                                <span>
+                                    Solicitante: {{ item["requester"] }}
+                                </span>
+
+		<span class="status-badge status-{{ item['status']|lower|replace(' ', '-') }}">
+   		 {{ item["status"] }}
+				</span>
+
+                                <span>
+                                    Prioridade: {{ item["priority"] }}
+                                </span>
+
+                                <span>
+                                    Responsável:
+                                    {{ item["responsible"] or "Não definido" }}
+                                </span>
+	<div class="status-control">
+    	<label>Status da solicitação:</label>
+
+    	<select class="status-select" data-id="{{ item['id'] }}">
+        <option value="Aberta" {% if item["status"] == "Aberta" %}selected{% endif %}>Aberta</option>
+        <option value="Em andamento" {% if item["status"] == "Em andamento" %}selected{% endif %}>Em andamento</option>
+        <option value="Concluída" {% if item["status"] == "Concluída" %}selected{% endif %}>Concluída</option>
+        <option value="Cancelada" {% if item["status"] == "Cancelada" %}selected{% endif %}>Cancelada</option>
+    	</select>
+
+    	<button type="button" class="update-status" data-id="{{ item['id'] }}">
+        Atualizar status
+    	</button>
+	</div>
+                            </article>
+                        {% endfor %}
+                    {% else %}
+                        <p>Nenhuma solicitação cadastrada.</p>
+                    {% endif %}
+
+                </div>
+            </section>
+
+        </main>
+    	</div>
+
+	<script>
+document.getElementById("requestForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const message = document.getElementById("formMessage");
+
+    const data = {
+        title: document.getElementById("title").value,
+        description: document.getElementById("description").value,
+        requester: document.getElementById("requester").value,
+        priority: document.getElementById("priority").value
+    };
+
+    try {
+        const response = await fetch("/requests", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Erro ao cadastrar.");
+        }
+
+        message.textContent = "Solicitação cadastrada com sucesso!";
+        message.style.color = "green";
+
+        this.reset();
+
+        setTimeout(() => {
+            window.location.reload();
+        }, 800);
+
+    } catch (error) {
+        message.textContent = error.message;
+        message.style.color = "red";
+    }
+});
+document.querySelectorAll(".update-status").forEach(button => {
+    button.addEventListener("click", async () => {
+        const id = button.dataset.id;
+        const select = document.querySelector(
+            `.status-select[data-id="${id}"]`
+        );
+
+        try {
+            const response = await fetch(`/requests/${id}`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    status: select.value
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error("Erro ao atualizar status.");
+            }
+
+            window.location.reload();
+
+        } catch (error) {
+            alert(error.message);
+        }
+    });
+});
+
+const filterSearch = document.getElementById("filterSearch");
+const filterStatus = document.getElementById("filterStatus");
+const filterPriority = document.getElementById("filterPriority");
+
+function filterRequests() {
+    const search = filterSearch.value.toLowerCase();
+    const status = filterStatus.value;
+    const priority = filterPriority.value;
+
+    document.querySelectorAll(".request-card").forEach(card => {
+        const text = card.textContent.toLowerCase();
+        const cardStatus = card.querySelector(".status-badge").textContent.trim();
+        const cardPriority = card.textContent.match(/Prioridade:\s*(Baixa|Média|Alta)/i)?.[1];
+
+        const matchesSearch = text.includes(search);
+        const matchesStatus = !status || cardStatus === status;
+        const matchesPriority = !priority || cardPriority === priority;
+
+        card.style.display =
+            matchesSearch && matchesStatus && matchesPriority
+                ? ""
+                : "none";
+    });
+}
+
+filterSearch.addEventListener("input", filterRequests);
+filterStatus.addEventListener("change", filterRequests);
+filterPriority.addEventListener("change", filterRequests);
+
+</script>
+
+</body>
+</html>

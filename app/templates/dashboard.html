@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maju Flow | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <h1>MAJU<span>FLOW</span></h1>
+
+            <nav>
+	<a href="{{ url_for('dashboard.dashboard') }}" class="active">Dashboard</a>
+	<a href="{{ url_for('dashboard.solicitacoes') }}">Solicitações</a>            </nav>
+
+            <div class="sidebar-footer">
+                <span>Maju Systems</span>
+                <small>Gestão inteligente</small>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2>Dashboard</h2>
+                    <p>Visão geral das operações</p>
+                </div>
+                <span class="online">● Sistema online</span>
+            </header>
+
+            <section class="welcome">
+                <h2>Bem-vinda ao Maju Flow</h2>
+                <p>Gerencie solicitações e acompanhe suas operações.</p>
+            </section>
+
+            <section class="metrics">
+                <article class="metric-card">
+                    <span>Total de solicitações</span>
+                    <strong id="total">{{ total }}</strong>
+                </article>
+
+                <article class="metric-card">
+                    <span>Abertas</span>
+		<strong id="abertas">{{ abertas }}</strong>
+
+                </article>
+
+                <article class="metric-card">
+                    <span>Em andamento</span>
+		<strong id="andamento">{{ andamento }}</strong>
+                </article>
+
+                <article class="metric-card">
+                    <span>Concluídas</span>
+		<strong id="concluidas">{{ concluidas }}</strong>
+                </article>
+            </section>
+
+            <section class="requests-section" id="solicitacoes">
+                <h2>Solicitações recentes</h2>
+                <p>As solicitações cadastradas aparecerão aqui.</p>
+
+		<div id="requests-list">
+    		{% if requests %}
+        	{% for item in requests %}
+            		<article class="request-item">
+                	<h3>{{ item["title"] }}</h3>
+              		  <p>{{ item["description"] }}</p>
+              		  <span>Status: {{ item["status"] }}</span>
+              		  <span>Prioridade: {{ item["priority"] }}</span>
+           		 </article>
+        		{% endfor %}
+    			{% else %}
+    			    <p>Nenhuma solicitação cadastrada.</p>
+   			 {% endif %}
+			</div>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>

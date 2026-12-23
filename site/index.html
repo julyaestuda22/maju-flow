@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Maju Systems — Tecnologia, sistemas e soluções digitais para negócios.">
+    <title>Maju Systems | Tecnologia e Soluções Digitais</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #111827;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #7770ff;
+        }
+
+        nav a {
+            color: #d1d5db;
+            text-decoration: none;
+            margin-left: 28px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        .hero {
+            background: #111827;
+            color: white;
+            padding: 110px 8% 125px;
+        }
+
+        .eyebrow {
+            color: #9993ff;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            max-width: 750px;
+            font-size: clamp(38px, 6vw, 64px);
+            line-height: 1.12;
+            margin: 22px 0;
+        }
+
+        .hero h1 span {
+            color: #8982ff;
+        }
+
+        .hero p {
+            max-width: 580px;
+            color: #cbd5e1;
+            font-size: 17px;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 32px;
+            padding: 14px 24px;
+            background: #625cf5;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .section {
+            padding: 85px 8%;
+        }
+
+        .section h2 {
+            font-size: 34px;
+            margin: 12px 0;
+        }
+
+        .section-intro {
+            color: #64748b;
+            max-width: 650px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 38px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border: 1px solid #e5eaf2;
+            border-radius: 12px;
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .product {
+            background: white;
+            border-top: 1px solid #e5eaf2;
+        }
+
+        .product-panel {
+            margin-top: 35px;
+            padding: 35px;
+            background: #111827;
+            color: white;
+            border-radius: 14px;
+        }
+
+        .product-panel p {
+            color: #cbd5e1;
+            max-width: 650px;
+        }
+
+        footer {
+            background: #111827;
+            color: #94a3b8;
+            padding: 30px 8%;
+            font-size: 13px;
+        }
+
+        @media (max-width: 750px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 75px 8%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">MAJU<span>.</span> SYSTEMS</div>
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#solucoes">Soluções</a>
+        <a href="#produto">Produto</a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero" id="inicio">
+        <div class="eyebrow">Tecnologia · Sistemas · Inovação</div>
+        <h1>Tecnologia que transforma <span>operações em resultados.</span></h1>
+        <p>
+            Desenvolvemos soluções digitais para organizar processos,
+            otimizar operações e transformar desafios empresariais
+            em sistemas eficientes.
+        </p>
+        <a href="#produto" class="button">Conheça nosso produto</a>
+    </section>
+
+    <section class="section" id="solucoes">
+        <div class="eyebrow">O que fazemos</div>
+        <h2>Soluções digitais com propósito.</h2>
+        <p class="section-intro">
+            Aplicamos tecnologia para desenvolver ferramentas
+            organizadas, funcionais e preparadas para evoluir.
+        </p>
+
+        <div class="cards">
+            <article class="card">
+                <h3>Desenvolvimento de sistemas</h3>
+                <p>Aplicações web construídas para resolver problemas reais de negócio.</p>
+            </article>
+
+            <article class="card">
+                <h3>Automação de processos</h3>
+                <p>Organização de fluxos operacionais e redução de tarefas manuais.</p>
+            </article>
+
+            <article class="card">
+                <h3>Gestão de dados</h3>
+                <p>Estruturação de informações para apoiar o acompanhamento das operações.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="section product" id="produto">
+        <div class="eyebrow">Produto em desenvolvimento</div>
+        <h2>Maju Flow</h2>
+        <p class="section-intro">
+            Uma plataforma de gestão de solicitações e operações
+            internas, desenvolvida com Python, Flask e SQLite.
+        </p>
+
+        <div class="product-panel">
+            <h3>Organização operacional em um só lugar.</h3>
+            <p>
+                Acompanhe solicitações, gerencie prioridades,
+                atualize status e visualize indicadores em
+                um painel centralizado.
+            </p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    © 2026 Maju Systems. Projeto independente de tecnologia.
+</footer>
+
+</body>
+</html>
